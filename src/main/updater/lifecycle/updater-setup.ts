@@ -1,3 +1,4 @@
+import { isPersonalMacBuild } from '../../startup/profile-startup/personal-build'
 import { app } from 'electron'
 import type { BrowserWindow } from 'electron'
 import type { ReleaseBuild, ReleaseChannel } from '../../../shared/updater/release-channel'
@@ -224,7 +225,7 @@ export class UpdaterSetup {
       })
     }
 
-    if (!app.isPackaged) {
+    if (!app.isPackaged || isPersonalMacBuild()) {
       return
     }
 

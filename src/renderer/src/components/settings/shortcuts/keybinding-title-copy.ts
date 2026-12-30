@@ -43,7 +43,7 @@ const STATIC_TITLE_COPY = {
     translate('keybindings.title.5468defe61', 'Collapse / expand all projects'),
   'sidebar.right.toggle': () => translate('keybindings.title.e0d7e6b665', 'Toggle right sidebar'),
   'sidebar.explorer.toggle': () =>
-    translate('keybindings.title.sidebarExplorerToggle', 'Show Explorer'),
+    translate('keybindings.title.sidebarExplorerToggle', 'Toggle Explorer'),
   'sidebar.search.toggle': () => translate('keybindings.title.da4e681113', 'Show search'),
   'sidebar.sourceControl.toggle': () =>
     translate('keybindings.title.44e8b7dcb5', 'Show source control'),
@@ -152,6 +152,12 @@ const STATIC_TITLE_COPY = {
     translate('keybindings.title.terminalExpandPane', 'Expand / collapse pane'),
   'terminal.setTitle': () => translate('keybindings.title.128cce6e6d', 'Set title…'),
   'chat.find': () => translate('keybindings.title.chatFind', 'Find in chat'),
+  'chat.openModelPicker': () =>
+    translate('keybindings.title.chatOpenModelPicker', 'Open model picker'),
+  'chat.focusGroupLeft': () =>
+    translate('keybindings.title.chatFocusGroupLeft', 'Focus chat tab group left'),
+  'chat.focusGroupRight': () =>
+    translate('keybindings.title.chatFocusGroupRight', 'Focus chat tab group right'),
   'chat.increaseEffort': () =>
     translate('keybindings.title.chatIncreaseEffort', 'Increase reasoning effort'),
   'chat.decreaseEffort': () =>

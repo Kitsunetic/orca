@@ -42,6 +42,7 @@ import type { NativeChatHarnessSwitchControl } from '../structured/use-native-ch
 import { isAgentSessionProviderSwitchReleased } from '../../../../../../../shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release'
 import { useNativeChatViewGuard } from '../../../pane/ownership/native-chat-view-memory'
 import { useNativeChatShownChat } from '../../../pane/ownership/use-native-chat-shown-chat'
+import { useNativeChatModelPickerShortcut } from './use-native-chat-model-picker-shortcut'
 
 export type NativeChatSessionOptionPickersProps = {
   stepEffortRef?: React.Ref<(direction: 1 | -1) => boolean>
@@ -174,6 +175,7 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
     wasOpen.current = open
   }, [open, demandModelCatalog, checkCliUpdate, harnessSwitch])
   const focusReturn = useNativeChatPickerFocusReturn(props.focusComposer)
+  useNativeChatModelPickerShortcut(focusReturn, open, canOpen, setOpen)
   const modelTitle = t('components.native-chat.composer.model', 'Model')
   const effort = options.find((option) => option.id === 'effort')
   const effortChoice =
@@ -321,12 +323,10 @@ function SessionOptionPopover(props: SessionOptionPopoverProps): React.JSX.Eleme
               return
             }
           }
-          if (harnessSwitch) {
-            const search = content.querySelector<HTMLElement>('[cmdk-input]')
-            if (search) {
-              event.preventDefault()
-              search.focus({ preventScroll: true })
-            }
+          const search = content.querySelector<HTMLElement>('[cmdk-input]')
+          if (search) {
+            event.preventDefault()
+            search.focus({ preventScroll: true })
           }
         }}
         onInteractOutside={focusReturn.onInteractOutside}

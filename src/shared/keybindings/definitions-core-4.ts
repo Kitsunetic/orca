@@ -57,6 +57,33 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings(['Mod+F'])
   },
   {
+    id: 'chat.openModelPicker',
+    title: 'Open model picker',
+    group: 'Chat',
+    scope: 'chat',
+    searchKeywords: ['shortcut', 'chat', 'model'],
+    defaultBindings: { darwin: ['Mod+Alt+Period'], linux: [], win32: [] },
+    runsInChatPrompt: true
+  },
+  {
+    id: 'chat.focusGroupLeft',
+    title: 'Focus chat tab group left',
+    group: 'Chat',
+    scope: 'chat',
+    searchKeywords: ['shortcut', 'chat', 'left'],
+    defaultBindings: { darwin: ['Mod+BracketLeft'], linux: [], win32: [] },
+    runsInChatPrompt: true
+  },
+  {
+    id: 'chat.focusGroupRight',
+    title: 'Focus chat tab group right',
+    group: 'Chat',
+    scope: 'chat',
+    searchKeywords: ['shortcut', 'chat', 'right'],
+    defaultBindings: { darwin: ['Mod+BracketRight'], linux: [], win32: [] },
+    runsInChatPrompt: true
+  },
+  {
     id: 'chat.increaseEffort',
     title: 'Increase reasoning effort',
     group: 'Chat',
@@ -73,7 +100,11 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
       'raise',
       'up'
     ],
-    defaultBindings: platformBindings(['Shift+ArrowUp']),
+    defaultBindings: {
+      darwin: ['Mod+Shift+ArrowUp'],
+      linux: ['Shift+ArrowUp'],
+      win32: ['Shift+ArrowUp']
+    },
     allowShiftOnlyKeybindings: true
   },
   {
@@ -93,7 +124,11 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
       'lower',
       'down'
     ],
-    defaultBindings: platformBindings(['Shift+ArrowDown']),
+    defaultBindings: {
+      darwin: ['Mod+Shift+ArrowDown'],
+      linux: ['Shift+ArrowDown'],
+      win32: ['Shift+ArrowDown']
+    },
     allowShiftOnlyKeybindings: true
   },
   {

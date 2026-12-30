@@ -1,3 +1,4 @@
+import { getExplorerTreeView } from '@/store/slices/right-sidebar/right-sidebar-route'
 import * as rightSidebarVisibility from '@/store/slices/right-sidebar/right-sidebar-visibility'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { isFloatingWorkspacePanelFocused } from '@/store/workspaces/floating/floating-workspace-terminal-actions'
@@ -277,7 +278,18 @@ export function createAppCommandHandlers(
       'sidebar.explorer.toggle',
       () =>
         rightSidebarRevealable
-          ? claim('sidebar.explorer.toggle', () => actions.showRightSidebarFiles())
+          ? claim('sidebar.explorer.toggle', () => {
+              const sidebar = useAppStore.getState()
+              if (
+                sidebar.rightSidebarOpen &&
+                sidebar.rightSidebarTab === 'explorer' &&
+                getExplorerTreeView(sidebar) === 'files'
+              ) {
+                actions.setRightSidebarOpen(false)
+              } else {
+                actions.showRightSidebarFiles()
+              }
+            })
           : false
     ],
     [

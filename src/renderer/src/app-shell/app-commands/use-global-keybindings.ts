@@ -51,6 +51,7 @@ import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyb
 import { selectFloatingWorkspaceShortcutsActive } from '@/store/slices/keybindings/floating-workspace-shortcuts-selector'
 import { isAgentTerminalPreviewTarget } from '@/components/dashboard/terminal-preview/agent-terminal-preview-target'
 import { isModalBackdropShown } from '@/lib/overlay-interaction/visible-overlay'
+import { focusChatTabGroup } from '@/lib/workspace/tabs/focus-chat-tab-group'
 
 /** Register window listeners once; each key event reads the latest committed shortcut state through a ref. */
 export function useGlobalKeybindings(args: {
@@ -259,6 +260,22 @@ export function useGlobalKeybindings(args: {
         if (pluginCommand) {
           input.preventDefault()
           runPluginCommandFromKeybinding(pluginCommand)
+          return
+        }
+      }
+
+      if (
+        input.target instanceof Element &&
+        input.target.closest('[data-native-chat-root]') &&
+        !isModalBackdropShown()
+      ) {
+        const direction = matchAppShortcut('chat.focusGroupLeft')
+          ? 'left'
+          : matchAppShortcut('chat.focusGroupRight')
+            ? 'right'
+            : null
+        if (direction && focusChatTabGroup(direction)) {
+          input.preventDefault()
           return
         }
       }

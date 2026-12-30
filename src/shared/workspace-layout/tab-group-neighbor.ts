@@ -1,0 +1,78 @@
+import type { TabGroupLayoutNode } from './tab-groups/tab-types'
+
+export type TabGroupFocusDirection = 'left' | 'right'
+
+type GroupRect = { left: number; top: number; right: number; bottom: number }
+
+const EPSILON = 1e-6
+
+/** Lays the tree out in a unit square, in visual order (first child before second). */
+function collectGroupRects(
+  node: TabGroupLayoutNode,
+  rect: GroupRect,
+  out: Map<string, GroupRect>
+): void {
+  if (node.type === 'leaf') {
+    out.set(node.groupId, rect)
+    return
+  }
+  const ratio = node.ratio ?? 0.5
+  // 'horizontal' places children side by side, 'vertical' stacks them.
+  if (node.direction === 'horizontal') {
+    const split = rect.left + (rect.right - rect.left) * ratio
+    collectGroupRects(node.first, { ...rect, right: split }, out)
+    collectGroupRects(node.second, { ...rect, left: split }, out)
+    return
+  }
+  const split = rect.top + (rect.bottom - rect.top) * ratio
+  collectGroupRects(node.first, { ...rect, bottom: split }, out)
+  collectGroupRects(node.second, { ...rect, top: split }, out)
+}
+
+function sharedEdgeLength(
+  from: GroupRect,
+  to: GroupRect,
+  direction: TabGroupFocusDirection
+): number {
+  const horizontalGap = direction === 'left' ? to.right - from.left : to.left - from.right
+  return Math.abs(horizontalGap) < EPSILON
+    ? Math.min(from.bottom, to.bottom) - Math.max(from.top, to.top)
+    : 0
+}
+
+/**
+ * The group that shares the longest edge with `groupId` on `direction`, or null at the layout edge.
+ * Ties go to the higher `recency`, then to the first group in visual order.
+ */
+export function findTabGroupNeighbor(
+  root: TabGroupLayoutNode,
+  groupId: string,
+  direction: TabGroupFocusDirection,
+  recency: (groupId: string) => number = () => 0
+): string | null {
+  const rects = new Map<string, GroupRect>()
+  collectGroupRects(root, { left: 0, top: 0, right: 1, bottom: 1 }, rects)
+  const from = rects.get(groupId)
+  if (!from) {
+    return null
+  }
+  let best: { groupId: string; overlap: number; recency: number } | null = null
+  for (const [candidateId, rect] of rects) {
+    if (candidateId === groupId) {
+      continue
+    }
+    const overlap = sharedEdgeLength(from, rect, direction)
+    if (overlap <= EPSILON) {
+      continue
+    }
+    const candidate = { groupId: candidateId, overlap, recency: recency(candidateId) }
+    if (
+      !best ||
+      overlap > best.overlap + EPSILON ||
+      (Math.abs(overlap - best.overlap) <= EPSILON && candidate.recency > best.recency)
+    ) {
+      best = candidate
+    }
+  }
+  return best?.groupId ?? null
+}

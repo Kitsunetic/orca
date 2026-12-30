@@ -46,7 +46,11 @@ export const KEYBINDING_DEFINITION_CORE_1: readonly KeybindingDefinition[] = [
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'global', 'worktree', 'previous', 'up'],
-    defaultBindings: platformBindings(['Mod+Shift+ArrowUp']),
+    defaultBindings: {
+      darwin: ['Alt+ArrowUp'],
+      linux: ['Mod+Shift+ArrowUp'],
+      win32: ['Mod+Shift+ArrowUp']
+    },
     // Why: default Mod+Shift+Up is the field's select-to-start.
     allowInTextField: 'non-default-chords',
     runsInChatPrompt: true
@@ -57,7 +61,11 @@ export const KEYBINDING_DEFINITION_CORE_1: readonly KeybindingDefinition[] = [
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'global', 'worktree', 'next', 'down'],
-    defaultBindings: platformBindings(['Mod+Shift+ArrowDown']),
+    defaultBindings: {
+      darwin: ['Alt+ArrowDown'],
+      linux: ['Mod+Shift+ArrowDown'],
+      win32: ['Mod+Shift+ArrowDown']
+    },
     // Why: default Mod+Shift+Down is the field's select-to-end.
     allowInTextField: 'non-default-chords',
     runsInChatPrompt: true
@@ -206,7 +214,7 @@ export const KEYBINDING_DEFINITION_CORE_1: readonly KeybindingDefinition[] = [
   },
   {
     id: 'sidebar.explorer.toggle',
-    title: 'Show Explorer',
+    title: 'Toggle Explorer',
     group: 'Global',
     scope: 'global',
     searchKeywords: ['shortcut', 'sidebar', 'explorer', 'files'],

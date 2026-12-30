@@ -1,3 +1,4 @@
+import { isPersonalMacBuild } from './profile-startup/personal-build'
 import { app, session, type BrowserWindow } from 'electron'
 import { AGENT_STATUS_BACKEND_READY } from '../../shared/agent-status/contracts/agent-status-ipc-payload'
 import { PR_REFRESH_BACKEND_READY } from '../../shared/github/pull-requests/refresh/pull-request-refresh-types'
@@ -119,7 +120,7 @@ export async function initializeBackendOwnedMainProcessReady(
     app.setAppUserModelId(getWindowsNotificationAppUserModelId())
   }
   scheduleWindowsToastActivatorRegistration()
-  app.setName(identity.appName)
+  app.setName(isPersonalMacBuild() ? 'Orca Personal' : identity.appName)
   if (process.platform === 'darwin') {
     app.dock?.setBadge('')
   }

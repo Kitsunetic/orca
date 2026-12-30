@@ -1,3 +1,4 @@
+import { isPersonalMacBuild } from './profile-startup/personal-build'
 import { app } from 'electron'
 import { installBestEffortSocketTypeOfService } from '../network/best-effort-socket-type-of-service'
 import { guardExternalOpensInE2E } from './testing/e2e-external-open-guard'
@@ -225,6 +226,9 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
+    if (isPersonalMacBuild()) {
+      app.setPath('userData', join(app.getPath('appData'), 'orca-personal'))
+    }
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
